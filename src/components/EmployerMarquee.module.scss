@@ -105,21 +105,12 @@
   height: 56px;
 }
 
-// One quiet white for all ten brands (their files have transparent
-// backgrounds, so the shapes turn white); brighter on hover.
+// Brand colours as they are: the files are on-dark versions (dark ink
+// turned white), so no filter here.
 .logo {
   display: block;
   width: auto;
   height: var(--logo-height);
-  filter: brightness(0) invert(1);
-  opacity: 0.45;
-  transition-property: opacity;
-  transition-duration: 200ms;
-  transition-timing-function: ease-out;
-
-  @include hover {
-    opacity: 0.9;
-  }
 }
 
 // Reduced motion: no movement and no copies; the logos wrap in place.

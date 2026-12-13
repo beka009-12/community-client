@@ -1,4 +1,4 @@
-import type { MembershipRole, Position, ProjectStatus } from "./api-enums";
+import type { LanguageLevel, MembershipRole, Position, ProjectStatus, WorkingFormat } from "./api-enums";
 
 export const POSITION_LABELS: Record<Position, string> = {
   Frontend_Developer: "Frontend-разработчик",
@@ -38,4 +38,26 @@ export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
 export const MEMBERSHIP_ROLE_LABELS: Record<MembershipRole, string> = {
   Team_Lead: "Тимлид",
   Member: "Участник",
+};
+
+export const WORKING_FORMAT_LABELS: Record<WorkingFormat, string> = {
+  office: "Офис",
+  remote: "Удалённо",
+  hybrid: "Гибрид",
+  freelance: "Фриланс",
+  part_time: "Частичная занятость",
+  full_time: "Полная занятость",
+  contract: "Контракт",
+  internship: "Стажировка",
+  flexible: "Гибкий график",
+};
+
+export const LANGUAGE_LEVEL_LABELS: Record<LanguageLevel, string> = {
+  A1: "Начальный",
+  A2: "Элементарный",
+  B1: "Средний",
+  B2: "Выше среднего",
+  C1: "Продвинутый",
+  C2: "Свободный",
+  Native: "Родной",
 };
