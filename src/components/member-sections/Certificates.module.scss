@@ -1,0 +1,70 @@
+@use "../../styles/hover" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-surface);
+}
+
+// A4 landscape, the usual certificate.
+.scan {
+  position: relative;
+  display: block;
+  aspect-ratio: 297 / 210;
+  overflow: hidden;
+  background: var(--color-fill);
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+.scan__img {
+  object-fit: cover;
+  transition: transform 300ms ease-out;
+
+  @include hover {
+    transform: scale(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--color-text-subtle);
+}
+
+.description {
+  margin-top: 6px;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  white-space: pre-line;
+  color: var(--color-text-muted);
+}

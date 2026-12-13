@@ -16,8 +16,9 @@
 }
 
 // A member's page: the photo, then the text beside it.
+// --intro-media-width lets a page pick a smaller photo.
 .intro--media {
-  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--intro-media-width, 320px)) minmax(0, 1fr);
   justify-content: start;
   align-items: center;
 
@@ -28,7 +29,7 @@
 
 .intro__media {
   width: 100%;
-  max-width: 320px;
+  max-width: var(--intro-media-width, 320px);
 }
 
 .intro__main {

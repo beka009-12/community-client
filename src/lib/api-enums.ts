@@ -23,3 +23,20 @@ export type MembershipRole = (typeof MEMBERSHIP_ROLES)[number];
 // An account's role in the community, not in a project.
 export const USER_ROLES = ["Admin", "Member"] as const;
 export type UserRole = (typeof USER_ROLES)[number];
+
+export const WORKING_FORMATS = [
+  "office",
+  "remote",
+  "hybrid",
+  "freelance",
+  "part_time",
+  "full_time",
+  "contract",
+  "internship",
+  "flexible",
+] as const;
+export type WorkingFormat = (typeof WORKING_FORMATS)[number];
+
+// CEFR levels in order, then a native speaker.
+export const LANGUAGE_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2", "Native"] as const;
+export type LanguageLevel = (typeof LANGUAGE_LEVELS)[number];

@@ -1,5 +1,12 @@
 import { z } from "zod";
-import { isPosition, MEMBERSHIP_ROLES, PROJECT_STATUSES, USER_ROLES } from "@/src/lib/api-enums";
+import {
+  isPosition,
+  LANGUAGE_LEVELS,
+  MEMBERSHIP_ROLES,
+  PROJECT_STATUSES,
+  USER_ROLES,
+  WORKING_FORMATS,
+} from "@/src/lib/api-enums";
 import { mediaUrl } from "@/src/lib/media";
 
 // Shapes of the public endpoints (Swagger: API_URL + /api/docs/). Objects
@@ -78,6 +85,51 @@ const memberProjectSchema = z.object({
   role: z.enum(MEMBERSHIP_ROLES),
 });
 
+// A team the member belongs to, with their role in it.
+const memberTeamSchema = teamShortSchema.extend({
+  role: z.enum(MEMBERSHIP_ROLES),
+});
+
+// Dates come as "YYYY-MM-DD".
+const workSchema = z.object({
+  id: z.number(),
+  company: z.string(),
+  position: z.string(),
+  start_date: z.string(),
+  end_date: z.string().nullish().transform((value) => value || null),
+  working_format: z.enum(WORKING_FORMATS).nullable().catch(null),
+  achievements: text,
+});
+
+const educationSchema = z.object({
+  id: z.number(),
+  institution: z.string(),
+  specialization: text,
+  start_year: z.number(),
+  end_year: z.number().nullish().transform((value) => value ?? null),
+  studying_now: z.boolean().catch(false),
+  description: text,
+});
+
+const languageSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  level: z.enum(LANGUAGE_LEVELS).nullable().catch(null),
+});
+
+const certificateSchema = z.object({
+  id: z.number(),
+  title: z.string(),
+  organization: text,
+  issue_date: z.string(),
+  description: text,
+  image: media,
+});
+
+// Older API builds don't send the résumé sections: an absent list is empty.
+const sectionOf = <T extends z.ZodType>(item: T) =>
+  listOf(item).nullish().transform((rows) => rows ?? []);
+
 export const memberDetailSchema = memberListItemSchema.extend({
   bio: text,
   skills: text,
@@ -86,6 +138,11 @@ export const memberDetailSchema = memberListItemSchema.extend({
   portfolio: url,
   resume: media,
   projects: listOf(memberProjectSchema),
+  teams: sectionOf(memberTeamSchema),
+  work: sectionOf(workSchema),
+  education: sectionOf(educationSchema),
+  languages: sectionOf(languageSchema),
+  certificates: sectionOf(certificateSchema),
 });
 
 // stats/: companies_count counts accepted client requests only.
@@ -103,4 +160,9 @@ export type Membership = z.infer<typeof membershipSchema>;
 export type ProjectDetail = z.infer<typeof projectDetailSchema>;
 export type MemberProject = z.infer<typeof memberProjectSchema>;
 export type MemberDetail = z.infer<typeof memberDetailSchema>;
+export type MemberTeam = z.infer<typeof memberTeamSchema>;
+export type WorkExperience = z.infer<typeof workSchema>;
+export type Education = z.infer<typeof educationSchema>;
+export type Language = z.infer<typeof languageSchema>;
+export type Certificate = z.infer<typeof certificateSchema>;
 export type Stats = z.infer<typeof statsSchema>;
