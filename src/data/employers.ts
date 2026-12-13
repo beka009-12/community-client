@@ -19,7 +19,8 @@ export interface Employer {
 }
 
 // Where the academy's graduates work, with the logos motion.kg shows in its
-// «Биздин студенттер кайсыл жерде иштешет» block (taken 2026-11-21).
+// «Биздин студенттер кайсыл жерде иштешет» block (taken 2026-11-21). Kept in
+// colour; dark ink (navy, black text) is redrawn white for the black page.
 export const EMPLOYERS: Employer[] = [
   { name: "MBank", logo: mbank, height: 30 },
   { name: "Айыл Банк", logo: aiylBank, height: 26 },
